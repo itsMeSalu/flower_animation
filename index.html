@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06121d">
+  <title>A universe of sunflowers</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #06121d; }
+    body { font-family: Georgia, 'Times New Roman', serif; }
+    .scene { position: relative; width: 100vw; height: 100dvh; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 53% 27%, #123454 0%, #0a2036 34%, #06131f 70%, #030b12 100%); }
+    .scene::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 44%, transparent 38%, rgba(1,5,10,.58) 100%); }
+    .scene::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: .2; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); mix-blend-mode: screen; }
+    svg { display: block; width: 100%; height: 100%; }
+    #art { position: absolute; inset: 0; z-index: 2; }
+    .moon-glow { fill: url(#moonAura); opacity: 0; }
+    .moon-disc { fill: url(#moonFill); filter: url(#moonBlur); opacity: 0; }
+    .star, .spark { opacity: 0; }
+    .flower { overflow: visible; }
+    .stem { fill: none; stroke: url(#stemGradient); stroke-linecap: round; }
+    .stem-highlight { fill: none; stroke: #a9bb59; stroke-linecap: round; opacity: .4; }
+    .leaf { transform-box: fill-box; transform-origin: center bottom; }
+    .leaf-main { fill: url(#leafGradient); stroke: #9ca65c; stroke-width: 1.2; }
+    .leaf-vein { fill: none; stroke: #c7c080; stroke-width: 1.5; opacity: .7; stroke-linecap: round; }
+    .petal { transform-origin: 0 0; }
+    .petal-shape { fill: url(#petalGradient); stroke: #aa5718; stroke-width: 1.25; stroke-linejoin: round; }
+    .petal-ridge { fill: none; stroke: #ffe89b; stroke-width: 1.35; opacity: .72; stroke-linecap: round; }
+    .petal-shadow { fill: #9c4c11; opacity: .24; }
+    .center-rim { fill: url(#rimGradient); stroke: #e6a83d; stroke-width: 2; }
+    .center-core { fill: url(#centerGradient); stroke: #25130f; stroke-width: 1.5; }
+    .seed { fill: #d69a4c; opacity: .7; }
+    .seed-dark { fill: #3a1d15; opacity: .64; }
+    .grass { fill: none; stroke-linecap: round; opacity: .9; }
+    .message { position: absolute; z-index: 8; left: 50%; top: 7%; width: min(90%, 610px); transform: translateX(-50%) translateY(18px); color: #fff4ce; text-align: center; opacity: 0; text-shadow: 0 2px 18px rgba(5,8,13,.95), 0 0 30px rgba(236,161,44,.42); font-size: clamp(21px, 4.2vw, 36px); line-height: 1.3; letter-spacing: .015em; font-style: italic; }
+    .stage { position: absolute; inset: 0; width: 100%; height: 100%; }
+    @media (prefers-reduced-motion: reduce) { .scene * { animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="scene" aria-label="An animated moonlit sunflower garden">
+    <div class="stage">
+      <svg id="art" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunflowers grow and bloom beneath a moonlit sky">
+        <defs>
+          <radialGradient id="moonAura"><stop stop-color="#d4f7f5" stop-opacity=".43"/><stop offset=".24" stop-color="#69c7df" stop-opacity=".2"/><stop offset="1" stop-color="#49b5dc" stop-opacity="0"/></radialGradient>
+          <radialGradient id="moonFill" cx="35%" cy="35%"><stop stop-color="#fffbe4"/><stop offset=".58" stop-color="#dff7e9"/><stop offset="1" stop-color="#91d4dd"/></radialGradient>
+          <linearGradient id="stemGradient" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#253b24"/><stop offset=".55" stop-color="#658147"/><stop offset="1" stop-color="#b4ab55"/></linearGradient>
+          <linearGradient id="leafGradient" x1="0" x2="1" y1="1" y2="0"><stop stop-color="#172d27"/><stop offset=".4" stop-color="#536e3c"/><stop offset=".72" stop-color="#8a9952"/><stop offset="1" stop-color="#c4ac65"/></linearGradient>
+          <linearGradient id="petalGradient" x1="0" x2=".82" y1="1" y2="0"><stop stop-color="#8d3d10"/><stop offset=".18" stop-color="#cf7010"/><stop offset=".48" stop-color="#f5a819"/><stop offset=".78" stop-color="#ffd047"/><stop offset="1" stop-color="#ffe88c"/></linearGradient>
+          <radialGradient id="rimGradient"><stop stop-color="#341b13"/><stop offset=".72" stop-color="#63331a"/><stop offset=".9" stop-color="#ab661d"/><stop offset="1" stop-color="#e2a52b"/></radialGradient>
+          <radialGradient id="centerGradient" cx="40%" cy="36%"><stop stop-color="#6f3b1d"/><stop offset=".45" stop-color="#48271a"/><stop offset=".85" stop-color="#241510"/><stop offset="1" stop-color="#160e0c"/></radialGradient>
+          <filter id="moonBlur"><feGaussianBlur stdDeviation="1.3"/></filter>
+          <filter id="glow"><feGaussianBlur stdDeviation="4"/></filter>
+        </defs>
+        <g id="sky"></g>
+        <g id="moon"><circle class="moon-glow" cx="278" cy="225" r="165"/><circle class="moon-disc" cx="278" cy="225" r="59"/><circle class="moon-disc" cx="278" cy="225" r="54" style="filter:none"/></g>
+        <g id="back-garden"></g><g id="mid-garden"></g><g id="front-garden"></g>
+        <g id="ground"></g><g id="particles"></g>
+      </svg>
+      <div class="message" id="message">Be a sunflower 🌻 today, ignore the clouds, stop overthinking, and keep blooming. Everything will be okay!</div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    (() => {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const make = (tag, attrs = {}, parent) => { const el = document.createElementNS(svgNS, tag); for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value); if (parent) parent.appendChild(el); return el; };
+      let seed = 82451;
+      const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+      const between = (a, b) => a + rand() * (b - a);
+      const sky = document.getElementById('sky'), ground = document.getElementById('ground'), particles = document.getElementById('particles');
+      const art = document.getElementById('art');
+      const worldWidth = Math.max(540, Math.round(960 * innerWidth / innerHeight));
+      art.setAttribute('viewBox', `0 0 ${worldWidth} 960`);
+      document.querySelectorAll('#moon circle').forEach(circle => circle.setAttribute('cx', worldWidth / 2));
+      const groups = ['back-garden', 'mid-garden', 'front-garden'].map(id => document.getElementById(id));
+      const timeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
+
+      // The sky begins completely still and dark, then gains its quiet light.
+      const stars = [];
+      for (let i = 0; i < 105; i++) {
+        const x = between(4, worldWidth-4), y = between(10, 590), r = between(.35, 1.45);
+        const star = make('circle', { cx:x, cy:y, r, fill: rand() > .73 ? '#ffdc87' : '#c3e8ed', class:'star' }, sky);
+        stars.push(star);
+      }
+      timeline.to(stars, { opacity: () => between(.25, .9), duration: 1.5, stagger: { amount: 2.4, from: 'random' } }, .35)
+        .to('.moon-glow', { opacity: .9, duration: 3 }, .65)
+        .to('.moon-disc', { opacity: 1, duration: 2.7 }, 1);
+      stars.forEach(star => gsap.to(star, { opacity: between(.13, .95), duration: between(1.7, 4.5), repeat: -1, yoyo: true, delay: between(2, 8), ease: 'sine.inOut' }));
+
+      const flowerData = [];
+      for (let layer = 0; layer < 3; layer++) {
+        const count = worldWidth > 700 ? [17, 17, 16][layer] : [15, 15, 12][layer];
+        for (let i = 0; i < count; i++) {
+          const x = (i + .33 + rand() * .7) * worldWidth / count + between(-20, 20);
+          const baseY = layer === 0 ? between(710, 830) : layer === 1 ? between(800, 920) : between(900, 1020);
+          const height = layer === 0 ? between(190, 325) : layer === 1 ? between(230, 405) : between(275, 490);
+          const size = layer === 0 ? between(.34, .53) : layer === 1 ? between(.51, .75) : between(.69, 1.0);
+          flowerData.push({ x, baseY, height, size, layer, order: rand() });
+        }
+      }
+      flowerData.sort((a,b) => a.layer - b.layer || a.baseY - b.baseY);
+
+      flowerData.forEach((f, index) => {
+        const topY = f.baseY - f.height, bend = between(-34, 34);
+        const sway = make('g', { class:'flower' }, groups[f.layer]);
+        const stemPath = `M ${f.x} ${f.baseY} C ${f.x + bend*.18} ${f.baseY-f.height*.42}, ${f.x+bend*.85} ${topY+f.height*.32}, ${f.x+bend} ${topY}`;
+        const stem = make('path', { d:stemPath, class:'stem', 'stroke-width':(3.4 + f.size*2.3).toFixed(1) }, sway);
+        const highlight = make('path', { d:stemPath, class:'stem-highlight', 'stroke-width': Math.max(1, f.size*.85) }, sway);
+        const pathLength = stem.getTotalLength();
+        [stem, highlight].forEach(el => { el.style.strokeDasharray = pathLength; el.style.strokeDashoffset = pathLength; });
+        const leaves = [];
+        const leafCount = f.layer === 0 ? 2 : 3;
+        for (let j = 0; j < leafCount; j++) {
+          const t = .29 + j*.19 + between(-.05,.05), side = j % 2 ? 1 : -1;
+          const px = f.x + bend*(t*t*(3-2*t)), py = f.baseY-f.height*t;
+          const len = (28 + f.size*26) * between(.8,1.15);
+          const leaf = make('g', { class:'leaf', transform:`translate(${px} ${py}) rotate(${side === 1 ? -22 : 22}) scale(${side} 1)` }, sway);
+          make('path', { d:`M0 0 C ${len*.18} ${-len*.33}, ${len*.57} ${-len*.8}, ${len} ${-len*.63} C ${len*.81} ${-len*.29}, ${len*.48} ${len*.08}, 0 0 Z`, class:'leaf-main' }, leaf);
+          make('path', { d:`M 2 -1 Q ${len*.52} ${-len*.35}, ${len*.94} ${-len*.61} M ${len*.35} ${-len*.2} l ${len*.02} ${-len*.22} M ${len*.56} ${-len*.32} l ${len*.05} ${-len*.24}`, class:'leaf-vein' }, leaf);
+          gsap.set(leaf, { scale: .02, opacity: 0, transformOrigin: '0% 95%' });
+          leaves.push(leaf);
+        }
+        const head = make('g', { transform:`translate(${f.x+bend} ${topY}) scale(${f.size})` }, sway);
+        const sepals = make('g', {}, head);
+        for (let s = 0; s < 12; s++) {
+          make('path', { d:'M -7 -13 Q -16 -31 0 -48 Q 15 -31 7 -13 Z', fill:s%2?'#4c652d':'#74813a', stroke:'#b7a45a', 'stroke-width':'.8', transform:`rotate(${s*30+15})` }, sepals);
+        }
+        const petals = [];
+        const petalCount = f.size > .9 ? 21 : 19;
+        for (let ring = 0; ring < 2; ring++) {
+          for (let p = 0; p < petalCount; p++) {
+            const angle = p*360/petalCount + (ring ? 360/petalCount/2 : 0);
+            const spoke = make('g', { transform:`rotate(${angle})` }, head);
+            const petal = make('g', { class:'petal' }, spoke);
+            const reach = (ring ? 56 : 68) * between(.91,1.09), width = (ring ? 13 : 15) * between(.88,1.13);
+            make('path', { d:`M -6 -18 C ${-width*.9} -29, ${-width*1.13} ${-reach*.67}, -5 ${-reach+7} Q -1 ${-reach-4}, 3 ${-reach+2} C ${width*.98} ${-reach*.78}, ${width*1.16} -34, 6 -18 Q 0 -22 -6 -18 Z`, class:'petal-shape' }, petal);
+            make('path', { d:`M -1 -22 Q -5 ${-reach*.56}, 0 ${-reach+5}`, class:'petal-ridge' }, petal);
+            if (p % 3 === 0) make('path', { d:`M 5 -21 Q 12 -35, 7 -51`, class:'petal-shadow' }, petal);
+            gsap.set(petal, { scale: .03, opacity: 0, rotation: -14, transformOrigin: '0px 0px' });
+            petals.push({ el:petal, angle });
+          }
+        }
+        const rim = make('circle', { r:30, class:'center-rim' }, head);
+        const core = make('circle', { r:26.5, class:'center-core' }, head);
+        const seeds = make('g', {}, head);
+        for (let s = 0; s < 170; s++) {
+          const a = s * 2.399963, radius = Math.sqrt((s+.5)/170)*25;
+          make('ellipse', { cx:Math.cos(a)*radius, cy:Math.sin(a)*radius, rx:between(.55,1.25), ry:between(.9,1.75), transform:`rotate(${a*180/Math.PI} ${Math.cos(a)*radius} ${Math.sin(a)*radius})`, class: s%3 ? 'seed' : 'seed-dark' }, seeds);
+        }
+        gsap.set([sepals, rim, core, seeds], { scale: 0, opacity: 0, transformOrigin: '50% 50%' });
+        const start = 1.05 + f.order*2.7 + f.layer*.2;
+        timeline.to([stem,highlight], { strokeDashoffset:0, duration:2.45 + f.height/500, ease:'power1.inOut' }, start);
+        leaves.forEach((leaf,j) => timeline.to(leaf, { scale:1, opacity:1, duration:1.08, ease:'back.out(1.35)' }, start+.9+j*.4));
+        timeline.to([sepals,rim,core,seeds], { scale:1, opacity:1, duration:.72, ease:'back.out(1.3)' }, start+2.4);
+        petals.forEach((petal,p) => timeline.to(petal.el, { scale:1, opacity:p < petalCount ? .82 : 1, rotation:0, duration:.72, ease:'back.out(1.25)' }, start+2.8+(p%petalCount)*.072+(p>=petalCount?.23:0)));
+        gsap.to(sway, { rotation:between(-1.8,1.8), transformOrigin:`${f.x}px ${f.baseY}px`, duration:between(2.6,4.3), repeat:-1, yoyo:true, ease:'sine.inOut', delay:between(4,7) });
+        leaves.forEach((leaf,j) => gsap.to(leaf, { rotation:between(-4,4), duration:between(2,3.6), repeat:-1, yoyo:true, ease:'sine.inOut', delay:5+j*.3 }));
+      });
+
+      for (let i = 0; i < 95; i++) {
+        const x = between(-10,worldWidth+10), y = between(838,1010), h = between(18,95);
+        const grass = make('path', { d:`M ${x} ${y} Q ${x+between(-16,16)} ${y-h*.55}, ${x+between(-25,25)} ${y-h}`, class:'grass', stroke:rand()>.5?'#416344':'#798049', 'stroke-width':between(1,3) }, ground);
+        const len = grass.getTotalLength(); grass.style.strokeDasharray = len; grass.style.strokeDashoffset = len;
+        timeline.to(grass, { strokeDashoffset:0, duration:1.6 }, 4+rand()*2);
+      }
+      const sparks = [];
+      for (let i = 0; i < 48; i++) {
+        const x = between(0,worldWidth), y = between(300,900), r = between(.8,2.5);
+        const halo = make('circle', { cx:x, cy:y, r:r*3.7, fill:'#ffe88b', filter:'url(#glow)', class:'spark' }, particles);
+        const spark = make('circle', { cx:x, cy:y, r, fill:rand()>.3?'#ffda65':'#b6f3bb', class:'spark' }, particles);
+        sparks.push(halo,spark);
+        gsap.to([halo,spark], { y:-between(35,135), x:between(-35,35), opacity:rand()>.55?.85:.45, duration:between(4,8), repeat:-1, yoyo:true, ease:'sine.inOut', delay:between(3,9) });
+      }
+      timeline.to(sparks, { opacity:.62, duration:1.2, stagger:{amount:3, from:'random'} }, 4.1);
+      timeline.to('#message', { opacity:1, y:0, duration:1.7, ease:'power2.out' }, 9.5);
+    })();
+  </script>
+</body>
+</html>
